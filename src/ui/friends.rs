@@ -1,3 +1,4 @@
+use super::avatars;
 use crate::i18n;
 use crate::protocol::ChatInfo;
 use crate::sidecar::Sidecar;
@@ -51,7 +52,7 @@ pub fn open_friends(parent: &impl IsA<gtk::Window>, deps: FriendsDeps) -> Friend
         .orientation(gtk::Orientation::Vertical)
         .spacing(0)
         .build();
-    root.append(&header);
+    window.set_titlebar(Some(&header));
 
     let search = gtk::SearchEntry::builder()
         .placeholder_text(i18n::t("friends_search"))
@@ -306,7 +307,7 @@ fn append_friend_row(ui: &FriendsUi, friend: &ChatInfo) {
         let tex = gtk::gdk::Texture::for_pixbuf(&pixbuf);
         avatar.set_paintable(Some(&tex));
     }
-    avatar_frame.append(&avatar);
+    avatar_frame.append(&avatars::wrap(&avatar, &friend.name, 40));
     ui.avatars.borrow_mut().insert(friend.mid.clone(), avatar);
 
     let text = gtk::Box::builder()
