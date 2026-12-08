@@ -1577,7 +1577,11 @@ fn toast(state: &AppState, msg: &str) {
         eprintln!("[soft] {msg}");
         return;
     }
-    state.toast_overlay.add_toast(libadwaita::Toast::new(msg));
+    // Plain text: error messages can contain `<`/`>` (e.g. `body=<>`), which
+    // breaks AdwToast's default markup parsing and hides the toast.
+    let toast = libadwaita::Toast::new(msg);
+    toast.set_use_markup(false);
+    state.toast_overlay.add_toast(toast);
 }
 
 fn peer_display_name(state: &AppState, mid: &str) -> String {
